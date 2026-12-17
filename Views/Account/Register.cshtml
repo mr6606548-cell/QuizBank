@@ -1,0 +1,10 @@
+@model QuizBank.Controllers.Credentials
+<h1>Create account</h1>
+<form method="post" class="card validate" novalidate>
+  <div asp-validation-summary="All" class="error"></div>
+  <label asp-for="Email"></label><input asp-for="Email">
+  <label asp-for="Password"></label><input asp-for="Password">
+  <small>6+ characters with an uppercase letter, lowercase letter, digit and symbol.</small>
+  <button>Create account</button>
+  <a href="/Account/Login">I already have an account</a>
+</form>

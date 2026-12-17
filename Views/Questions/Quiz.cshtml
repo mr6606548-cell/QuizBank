@@ -1,0 +1,14 @@
+@model List<Question>
+<h1>Quiz</h1>
+<form id="quiz">
+@Html.AntiForgeryToken()
+@foreach (var q in Model) {
+  <fieldset class="card" data-id="@q.Id"><legend>@q.Subject: @q.Text</legend>
+  @for (var i = 0; i < 4; i++) {
+    <label><input type="radio" name="q@(q.Id)" value="@(i + 1)"> @q.Options()[i]</label>
+  }
+  </fieldset>
+}
+<button>Check my answers</button>
+<h2 id="result" aria-live="polite"></h2>
+</form>

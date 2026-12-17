@@ -1,0 +1,15 @@
+@model Question
+<h1>@(Model.Id == 0 ? "Add a question" : "Edit question")</h1>
+<form method="post" asp-action="Save" asp-route-id="" class="card validate" novalidate>
+  <div asp-validation-summary="All" class="error"></div>
+  <input type="hidden" name="Id" value="@Model.Id">
+  <label asp-for="Subject"></label><input asp-for="Subject" maxlength="50">
+  <label asp-for="Text"></label><input asp-for="Text" maxlength="300">
+  <label asp-for="Option1"></label><input asp-for="Option1">
+  <label asp-for="Option2"></label><input asp-for="Option2">
+  <label asp-for="Option3"></label><input asp-for="Option3">
+  <label asp-for="Option4"></label><input asp-for="Option4">
+  <label asp-for="Correct"></label>
+  <select asp-for="Correct"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select>
+  <button>Save question</button>
+</form>

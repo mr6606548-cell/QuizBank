@@ -1,0 +1,13 @@
+@model int
+<section class="hero">
+  <div>
+  @if (User.IsInRole("Admin")) {
+    <h1>Admin dashboard</h1><p>The bank has @Model questions. Add, edit or delete them.</p>
+    <a class="btn" href="/Questions/Create">Add a question</a> <a class="btn" href="/Questions">Manage questions</a>
+  } else {
+    <h1>Ready to practise?</h1><p>@Model questions are waiting for you.</p>
+    <a class="btn" href="/Questions/Quiz">Take a quiz</a> <a class="btn" href="/Questions">Browse questions</a>
+  }
+  </div>
+  <div class="bubbles" aria-hidden="true"><span>A</span><span class="filled">B</span><span>C</span><span>D</span></div>
+</section>

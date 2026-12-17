@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiz Bank</title><link rel="stylesheet" href="~/site.css"></head>
+<body>
+<nav><a class="brand" href="/">Quiz Bank</a>
+@if (User.Identity.IsAuthenticated) {
+  <a href="/Questions">Questions</a><a href="/Questions/Quiz">Take a quiz</a>
+  <form method="post" asp-controller="Account" asp-action="Logout"><button>Log out</button></form>
+}</nav>
+<main>@RenderBody()</main>
+<script src="~/site.js"></script>
+</body></html>

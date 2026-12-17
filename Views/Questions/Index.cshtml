@@ -1,0 +1,14 @@
+@model List<Question>
+<h1>Questions</h1>
+<input id="search" placeholder="Search by subject or text">
+@if (User.IsInRole("Admin")) { <a class="btn" href="/Questions/Create">Add a question</a> }
+@Html.AntiForgeryToken()
+@foreach (var q in Model) {
+  <article class="card item">
+    <b>@q.Subject</b><p>@q.Text</p>
+    <ul>@foreach (var o in q.Options()) { <li>@o</li> }</ul>
+    @if (User.IsInRole("Admin")) {
+      <div><a href="/Questions/Edit/@q.Id">Edit</a> <button class="delete" data-id="@q.Id">Delete</button></div>
+    }
+  </article>
+}

@@ -1,0 +1,56 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&display=swap');
+
+/* Colors: change them here and the whole site changes */
+:root{--main:#1f1b5c;--accent:#ffc53d;--bg:#f3f4fb;--white:#fff;--text:#1d1b33;--line:#dcdef0}
+*{box-sizing:border-box}
+body{margin:0;font:17px/1.6 Outfit,'Segoe UI',sans-serif;background:var(--bg);color:var(--text)}
+main{max-width:960px;margin:auto;padding:32px 20px}
+h1{font-size:2.2rem;font-weight:800;line-height:1.2;color:var(--main)}
+
+/* Navigation bar */
+nav{position:sticky;top:0;z-index:1;display:flex;flex-wrap:wrap;align-items:center;gap:24px;padding:14px 32px;background:var(--main)}
+nav a,nav button{color:var(--white);text-decoration:none;font-weight:600}
+nav a:hover{color:var(--accent)}
+nav .brand{font-size:1.4rem;font-weight:800;color:var(--accent)}
+nav form{margin-left:auto}
+nav button{background:transparent;border:2px solid var(--accent)}
+
+/* Buttons */
+button,.btn{display:inline-block;font:600 1rem Outfit,'Segoe UI',sans-serif;padding:11px 22px;border:0;border-radius:999px;background:var(--accent);color:var(--main);text-decoration:none;cursor:pointer;transition:transform .15s}
+button:hover,.btn:hover{transform:translateY(-2px)}
+.delete{background:transparent;border:2px solid #c0392b;color:#c0392b}
+
+/* Home page banner */
+.hero{display:grid;grid-template-columns:1fr auto;gap:40px;align-items:center;background:var(--main);color:var(--white);padding:48px;border-radius:28px}
+.hero h1{color:var(--white);font-size:2.8rem;margin:0}
+.bubbles{display:grid;gap:14px}
+.bubbles span{display:grid;place-items:center;width:58px;height:58px;border-radius:50%;border:3px solid var(--white);font-weight:800}
+.bubbles .filled{background:var(--accent);border-color:var(--accent);color:var(--main)}
+
+/* Cards and forms */
+.card{display:flex;flex-direction:column;gap:10px;background:var(--white);border:1px solid var(--line);border-top:6px solid var(--main);border-radius:16px;padding:24px;margin:20px 0}
+.card[hidden]{display:none}
+.card b{color:var(--main)}
+.card p{font-size:1.2rem;margin:0}
+form.validate{max-width:460px;margin:auto}
+input:not([type=radio]),select{width:100%;font:inherit;padding:12px 14px;border:2px solid var(--line);border-radius:12px}
+input:focus,select:focus{border-color:var(--main);outline:3px solid var(--accent)}
+#search{margin-bottom:12px}
+.item ul{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0;list-style:none}
+.item li{background:var(--bg);border-radius:10px;padding:8px 14px}
+
+/* Quiz */
+fieldset legend{float:left;width:100%;font-weight:600;font-size:1.2rem}
+fieldset label{display:flex;gap:10px;align-items:center;padding:12px 16px;border:2px solid var(--line);border-radius:12px;cursor:pointer;clear:both}
+fieldset label:hover,fieldset label:has(:checked){border-color:var(--main)}
+input[type=radio]{accent-color:var(--main)}
+#result{color:var(--main)}
+
+/* Messages */
+input.bad{border-color:#c0392b}
+.error{color:#c0392b}
+fieldset label.right{background:#d9f3df;border-color:#2e8b4e}
+fieldset label.wrong{background:#fbdedb;border-color:#c0392b}
+
+/* Mobile */
+@media (max-width:640px){.hero{grid-template-columns:1fr;padding:28px}.bubbles{display:none}.item ul{grid-template-columns:1fr}nav{padding:12px 16px;gap:14px}}
